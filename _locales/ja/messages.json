@@ -1,0 +1,171 @@
+{
+  "close": {
+    "message": "閉じる"
+  },
+  "copied": {
+    "message": "コピーしました"
+  },
+  "copiedHint": {
+    "message": "フォームに貼り付けてください。フォームを送信すると、Lockwellが保存するか確認します。"
+  },
+  "copy": {
+    "message": "コピー"
+  },
+  "description": {
+    "message": "Mac上のLockwellアプリで、パスワードの入力、保存、生成ができます。データがコンピュータの外に出ることはありません。"
+  },
+  "fill": {
+    "message": "入力"
+  },
+  "fillFailed": {
+    "message": "Lockwellはこのログイン情報を入力できませんでした。"
+  },
+  "forThisSite": {
+    "message": "このサイト用"
+  },
+  "generate": {
+    "message": "パスワードを生成"
+  },
+  "getLockwell": {
+    "message": "Lockwellを入手"
+  },
+  "into": {
+    "message": "保存先"
+  },
+  "item": {
+    "message": "項目"
+  },
+  "lockedBody": {
+    "message": "アプリでロックを解除してください。マスターパスワードをブラウザに入力することはありません。"
+  },
+  "lockedShort": {
+    "message": "Lockwellはロックされています。"
+  },
+  "lockedTitle": {
+    "message": "Lockwellはロックされています"
+  },
+  "name": {
+    "message": "Lockwell for Chrome"
+  },
+  "neverHere": {
+    "message": "このサイトでは保存しない"
+  },
+  "newPassword": {
+    "message": "新しいパスワード"
+  },
+  "noAnswer": {
+    "message": "Lockwellから応答がありません。"
+  },
+  "noHostTitle": {
+    "message": "LockwellでChromeへの入力をオンにしてください"
+  },
+  "noMatch": {
+    "message": "一致するログイン情報がありません。"
+  },
+  "noneHere": {
+    "message": "このサイトのログイン情報はまだありません。"
+  },
+  "notNow": {
+    "message": "今はしない"
+  },
+  "notOpenBody": {
+    "message": "この拡張機能は、このMac上のLockwellアプリを使って動作します。アプリを開いてから、もう一度ここをクリックしてください。"
+  },
+  "notOpenTitle": {
+    "message": "Lockwellが開いていません"
+  },
+  "openApp": {
+    "message": "Lockwellを開く"
+  },
+  "otherPassword": {
+    "message": "英字と記号を使う"
+  },
+  "otherSite": {
+    "message": "別のサイト"
+  },
+  "pairAgain": {
+    "message": "もう一度試す"
+  },
+  "pairButton": {
+    "message": "Lockwellと連携"
+  },
+  "pairCheck": {
+    "message": "Lockwellがこのブラウザの許可を求めます。アプリに次の単語が表示されている場合のみ許可してください："
+  },
+  "pairDenied": {
+    "message": "Lockwellはこのブラウザを許可しませんでした。"
+  },
+  "pairIntro": {
+    "message": "このブラウザを一度連携すると、Lockwellが本人からの操作だと判断できます。"
+  },
+  "pairTitle": {
+    "message": "Lockwellと連携"
+  },
+  "pairWaiting": {
+    "message": "Lockwellでの応答を待っています…"
+  },
+  "password": {
+    "message": "パスワード"
+  },
+  "save": {
+    "message": "保存"
+  },
+  "saveFailed": {
+    "message": "Lockwellは保存できませんでした。"
+  },
+  "saveTitle": {
+    "message": "このログイン情報をLockwellに保存しますか？"
+  },
+  "savedIn": {
+    "message": "$VAULT$に保存しました",
+    "placeholders": {
+      "vault": {
+        "content": "$1"
+      }
+    }
+  },
+  "savesOnSignUp": {
+    "message": "アカウント登録後に、Lockwellが保存するか確認します。"
+  },
+  "searchAll": {
+    "message": "すべての保管庫を検索"
+  },
+  "site": {
+    "message": "サイト"
+  },
+  "strongPassword": {
+    "message": "強力なパスワードを使う"
+  },
+  "tryAgain": {
+    "message": "もう一度試す"
+  },
+  "turnOnSetting": {
+    "message": "Lockwellで「設定」、「セキュリティ」の「Chromeでパスワードを入力」をオンにしてから、もう一度ここをクリックしてください。"
+  },
+  "unlockInApp": {
+    "message": "Lockwellでロック解除"
+  },
+  "unlockedNote": {
+    "message": "Lockwellと同時にロックされます。"
+  },
+  "update": {
+    "message": "更新"
+  },
+  "updateTitle": {
+    "message": "$NAME$のパスワードを更新しますか？",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "updated": {
+    "message": "Lockwellでパスワードを更新しました"
+  },
+  "username": {
+    "message": "ユーザ名"
+  },
+  "wordsPassword": {
+    "message": "単語を使う"
+  }
+}

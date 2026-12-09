@@ -1,0 +1,171 @@
+{
+  "close": {
+    "message": "Close"
+  },
+  "copied": {
+    "message": "Copied"
+  },
+  "copiedHint": {
+    "message": "Paste it into the form. Lockwell asks to save it when you send the form."
+  },
+  "copy": {
+    "message": "Copy"
+  },
+  "description": {
+    "message": "Fill, save and generate passwords with the Lockwell app on your Mac. Nothing leaves your computer."
+  },
+  "fill": {
+    "message": "Fill"
+  },
+  "fillFailed": {
+    "message": "Lockwell could not fill this login."
+  },
+  "forThisSite": {
+    "message": "For this site"
+  },
+  "generate": {
+    "message": "Generate a password"
+  },
+  "getLockwell": {
+    "message": "Get Lockwell"
+  },
+  "into": {
+    "message": "Save in"
+  },
+  "item": {
+    "message": "Item"
+  },
+  "lockedBody": {
+    "message": "Unlock it in the app. Your master password is never typed into the browser."
+  },
+  "lockedShort": {
+    "message": "Lockwell is locked."
+  },
+  "lockedTitle": {
+    "message": "Lockwell is locked"
+  },
+  "name": {
+    "message": "Lockwell for Chrome"
+  },
+  "neverHere": {
+    "message": "Never for this site"
+  },
+  "newPassword": {
+    "message": "New password"
+  },
+  "noAnswer": {
+    "message": "Lockwell did not answer."
+  },
+  "noHostTitle": {
+    "message": "Turn on Chrome filling in Lockwell"
+  },
+  "noMatch": {
+    "message": "No login matches."
+  },
+  "noneHere": {
+    "message": "No logins for this site yet."
+  },
+  "notNow": {
+    "message": "Not now"
+  },
+  "notOpenBody": {
+    "message": "The extension works with the Lockwell app on this Mac. Open the app, then click here again."
+  },
+  "notOpenTitle": {
+    "message": "Lockwell is not open"
+  },
+  "openApp": {
+    "message": "Open Lockwell"
+  },
+  "otherPassword": {
+    "message": "Use letters and symbols instead"
+  },
+  "otherSite": {
+    "message": "another site"
+  },
+  "pairAgain": {
+    "message": "Try again"
+  },
+  "pairButton": {
+    "message": "Pair with Lockwell"
+  },
+  "pairCheck": {
+    "message": "Lockwell asks you to allow this browser. Allow it only if the app shows these words:"
+  },
+  "pairDenied": {
+    "message": "Lockwell did not allow this browser."
+  },
+  "pairIntro": {
+    "message": "Pair this browser once, so Lockwell knows it is you asking."
+  },
+  "pairTitle": {
+    "message": "Pair with Lockwell"
+  },
+  "pairWaiting": {
+    "message": "Waiting for your answer in Lockwell…"
+  },
+  "password": {
+    "message": "Password"
+  },
+  "save": {
+    "message": "Save"
+  },
+  "saveFailed": {
+    "message": "Lockwell could not save it."
+  },
+  "saveTitle": {
+    "message": "Save this login in Lockwell?"
+  },
+  "savedIn": {
+    "message": "Saved in $VAULT$",
+    "placeholders": {
+      "vault": {
+        "content": "$1"
+      }
+    }
+  },
+  "savesOnSignUp": {
+    "message": "Lockwell asks to save it after you sign up."
+  },
+  "searchAll": {
+    "message": "Search all vaults"
+  },
+  "site": {
+    "message": "Site"
+  },
+  "strongPassword": {
+    "message": "Use a strong password"
+  },
+  "tryAgain": {
+    "message": "Try again"
+  },
+  "turnOnSetting": {
+    "message": "In Lockwell, turn on Settings, Security, Fill passwords in Chrome, then click here again."
+  },
+  "unlockInApp": {
+    "message": "Unlock in Lockwell"
+  },
+  "unlockedNote": {
+    "message": "Locks when Lockwell locks."
+  },
+  "update": {
+    "message": "Update"
+  },
+  "updateTitle": {
+    "message": "Update the password for $NAME$?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "updated": {
+    "message": "Password updated in Lockwell"
+  },
+  "username": {
+    "message": "Username"
+  },
+  "wordsPassword": {
+    "message": "Use words instead"
+  }
+}

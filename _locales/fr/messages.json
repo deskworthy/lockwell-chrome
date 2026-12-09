@@ -1,0 +1,171 @@
+{
+  "close": {
+    "message": "Fermer"
+  },
+  "copied": {
+    "message": "Copié"
+  },
+  "copiedHint": {
+    "message": "Collez-le dans le formulaire. Lockwell propose de l’enregistrer quand vous envoyez le formulaire."
+  },
+  "copy": {
+    "message": "Copier"
+  },
+  "description": {
+    "message": "Remplissez, enregistrez et générez des mots de passe avec l’app Lockwell sur votre Mac. Rien ne quitte votre ordinateur."
+  },
+  "fill": {
+    "message": "Remplir"
+  },
+  "fillFailed": {
+    "message": "Lockwell n’a pas pu remplir cet identifiant."
+  },
+  "forThisSite": {
+    "message": "Pour ce site"
+  },
+  "generate": {
+    "message": "Générer un mot de passe"
+  },
+  "getLockwell": {
+    "message": "Obtenir Lockwell"
+  },
+  "into": {
+    "message": "Enregistrer dans"
+  },
+  "item": {
+    "message": "Élément"
+  },
+  "lockedBody": {
+    "message": "Déverrouillez-le dans l’app. Votre mot de passe maître n’est jamais saisi dans le navigateur."
+  },
+  "lockedShort": {
+    "message": "Lockwell est verrouillé."
+  },
+  "lockedTitle": {
+    "message": "Lockwell est verrouillé"
+  },
+  "name": {
+    "message": "Lockwell for Chrome"
+  },
+  "neverHere": {
+    "message": "Jamais pour ce site"
+  },
+  "newPassword": {
+    "message": "Nouveau mot de passe"
+  },
+  "noAnswer": {
+    "message": "Lockwell n’a pas répondu."
+  },
+  "noHostTitle": {
+    "message": "Activez le remplissage pour Chrome dans Lockwell"
+  },
+  "noMatch": {
+    "message": "Aucun identifiant ne correspond."
+  },
+  "noneHere": {
+    "message": "Aucun identifiant pour ce site pour l’instant."
+  },
+  "notNow": {
+    "message": "Pas maintenant"
+  },
+  "notOpenBody": {
+    "message": "L’extension fonctionne avec l’app Lockwell sur ce Mac. Ouvrez l’app, puis cliquez de nouveau ici."
+  },
+  "notOpenTitle": {
+    "message": "Lockwell n’est pas ouvert"
+  },
+  "openApp": {
+    "message": "Ouvrir Lockwell"
+  },
+  "otherPassword": {
+    "message": "Utiliser des lettres et des symboles"
+  },
+  "otherSite": {
+    "message": "un autre site"
+  },
+  "pairAgain": {
+    "message": "Réessayer"
+  },
+  "pairButton": {
+    "message": "Associer à Lockwell"
+  },
+  "pairCheck": {
+    "message": "Lockwell vous demande d’autoriser ce navigateur. Autorisez-le seulement si l’app affiche ces mots :"
+  },
+  "pairDenied": {
+    "message": "Lockwell n’a pas autorisé ce navigateur."
+  },
+  "pairIntro": {
+    "message": "Associez ce navigateur une fois, pour que Lockwell sache que c’est bien vous."
+  },
+  "pairTitle": {
+    "message": "Associer à Lockwell"
+  },
+  "pairWaiting": {
+    "message": "En attente de votre réponse dans Lockwell…"
+  },
+  "password": {
+    "message": "Mot de passe"
+  },
+  "save": {
+    "message": "Enregistrer"
+  },
+  "saveFailed": {
+    "message": "Lockwell n’a pas pu l’enregistrer."
+  },
+  "saveTitle": {
+    "message": "Enregistrer cet identifiant dans Lockwell ?"
+  },
+  "savedIn": {
+    "message": "Enregistré dans $VAULT$",
+    "placeholders": {
+      "vault": {
+        "content": "$1"
+      }
+    }
+  },
+  "savesOnSignUp": {
+    "message": "Lockwell propose de l’enregistrer après votre inscription."
+  },
+  "searchAll": {
+    "message": "Rechercher dans tous les coffres"
+  },
+  "site": {
+    "message": "Site"
+  },
+  "strongPassword": {
+    "message": "Utiliser un mot de passe fort"
+  },
+  "tryAgain": {
+    "message": "Réessayer"
+  },
+  "turnOnSetting": {
+    "message": "Dans Lockwell, activez Réglages, Sécurité, Remplir les mots de passe dans Chrome, puis cliquez de nouveau ici."
+  },
+  "unlockInApp": {
+    "message": "Déverrouiller dans Lockwell"
+  },
+  "unlockedNote": {
+    "message": "Se verrouille quand Lockwell se verrouille."
+  },
+  "update": {
+    "message": "Mettre à jour"
+  },
+  "updateTitle": {
+    "message": "Mettre à jour le mot de passe de $NAME$ ?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "updated": {
+    "message": "Mot de passe mis à jour dans Lockwell"
+  },
+  "username": {
+    "message": "Nom d’utilisateur"
+  },
+  "wordsPassword": {
+    "message": "Utiliser des mots à la place"
+  }
+}
