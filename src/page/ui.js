@@ -48,6 +48,8 @@ LW.STYLE = `
   padding: 5px 10px; font-size: 12px; cursor: pointer; }
 .btn.go { background: #2f5bea; border-color: #2f5bea; color: #fff; font-weight: 600; }
 .btn.quiet { border-color: transparent; color: #6b7480; margin-right: auto; }
+.way { display: block; width: 100%; text-align: left; border-top: 1px solid #eef0f3; padding: 8px 12px 10px; }
+.note.error { color: #c0362c; }
 @media (prefers-color-scheme: dark) {
   .card { background: #1f2329; color: #e8eaed; border-color: #3a3f47; }
   .head { border-bottom-color: #2c3138; color: #7d9bff; }
@@ -55,6 +57,8 @@ LW.STYLE = `
   .tile { background: #263254; color: #9db3ff; }
   .btn { background: #2a2f36; color: #e8eaed; border-color: #3a3f47; }
   .grid select { background: #2a2f36; color: #e8eaed; border-color: #3a3f47; }
+  .way { border-top-color: #2c3138; }
+  .note.error { color: #f07a7a; }
 }
 `;
 

@@ -74,8 +74,21 @@ LW.read = (scope) => {
   if (passwords.length === 0) return null;
   const password = passwords[passwords.length - 1];
   const user = LW.usernameFor(passwords[0]);
-  return { username: user ? user.value.trim() : '', password: password.value };
+  return { username: user ? user.value.trim() : '', password: password.value, field: password };
 };
+
+/** Whether a clicked button is a page control, not a sign-in: an icon with no words (the
+ *  show-password eye), a toggle, or one that shows, hides, cancels or closes something. A
+ *  submit button is always a sign-in. */
+function isControl(button) {
+  if (button.type === 'submit') return false;
+  if (button.hasAttribute('aria-pressed')) return true;
+  const words = `${button.textContent || ''} ${button.getAttribute('aria-label') || ''}`.trim();
+  return !(button.textContent || '').trim() || /\b(show|hide|reveal|toggle|view|cancel|close|back|forgot)\b/i.test(words);
+}
+
+/** Whether the sent password field has gone: removed or hidden, as after a sign-in. */
+LW.gone = (field) => !field || !field.isConnected || !LW.visible(field);
 
 /** Notes a login when a form with a password is sent, by submit, a button or Return. */
 LW.watchSends = (onSend) => {
@@ -87,8 +100,11 @@ LW.watchSends = (onSend) => {
   document.addEventListener(
     'click',
     (e) => {
-      const button = e.target instanceof Element && e.target.closest('button, input[type="submit"]');
-      if (button && (button.type === 'submit' || button.form)) send(button.form || document);
+      // Also `role="button"`: many single-page sites sign in from a styled div, with no form.
+      const button =
+        e.target instanceof Element && e.target.closest('button, input[type="submit"], [role="button"]');
+      if (!button || isControl(button)) return;
+      send(button.form || button.closest('form') || document);
     },
     true,
   );

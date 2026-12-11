@@ -4,6 +4,7 @@
 // only, until the next page in the same tab offers to save it.
 
 import { ask, status } from './lockwell.js';
+import * as passkeys from './passkeys.js';
 
 const WAIT_MS = 5 * 60 * 1000;
 
@@ -16,6 +17,19 @@ function hostOf(url) {
     return '';
   }
 }
+
+/** The registrable part of a host, the same rule as the app's (site.rs): "example.co.uk" for
+ *  "app.example.co.uk". */
+function siteOf(url) {
+  const labels = hostOf(url).split('.');
+  const n = labels.length;
+  const twoPart = n >= 3 && labels[n - 2].length <= 3 && labels[n - 1].length === 2;
+  return labels.slice(twoPart ? -3 : -2).join('.');
+}
+
+// A login sent this recently is offered on any site, for a sign-in that ends on another
+// site; an older one only on its own site, so it never turns up somewhere unrelated.
+const FRESH_MS = 20 * 1000;
 
 async function never() {
   const { never } = await chrome.storage.local.get('never');
@@ -34,21 +48,45 @@ async function drop(tabId) {
   await chrome.storage.session.remove(pendingKey(tabId));
 }
 
-/** What the save prompt shows: Save for a new login, Update for a changed password. */
-async function offer(tabId) {
+/** Whether a stored login already holds this password, so there is nothing to save. */
+async function holds(login, p) {
+  const known = await ask({ type: 'fill', vault: login.vault, id: login.id, url: p.url });
+  return known.ok && known.value.password === p.password;
+}
+
+/** What the save prompt shows on a page: Save for a new login, Update for a changed password
+ *  of the login for this exact host, or Locked when Lockwell must be unlocked first. */
+async function offer(tabId, pageUrl) {
   const p = await pending(tabId);
   if (!p) return null;
-  const found = await ask({ type: 'logins', url: p.url });
-  if (!found.ok) return null;
+  if (Date.now() - p.at > FRESH_MS && siteOf(pageUrl) !== siteOf(p.url)) return null;
   const site = hostOf(p.url);
-  const same = found.value.logins.find((l) => l.username === p.username);
+  const found = await ask({ type: 'logins', url: p.url });
+  if (!found.ok) {
+    const waits = found.problem === 'locked' || found.problem === 'notOpen';
+    return waits ? { mode: 'locked', site, closed: found.problem === 'notOpen' } : null;
+  }
+  const mine = found.value.logins.filter((l) => l.username === p.username);
+  // An older app does not say `exact`; its logins are then read as exact, as before.
+  const same = mine.find((l) => l.exact !== false);
   if (same) {
-    const known = await ask({ type: 'fill', vault: same.vault, id: same.id, url: p.url });
-    if (known.ok && known.value.password === p.password) {
+    if (await holds(same, p)) {
       await drop(tabId);
       return null;
     }
+    // The one login Update may change, kept here: the page's later "update" message only
+    // confirms it, so a page can never name another item.
+    const offered = { vault: same.vault, id: same.id };
+    await chrome.storage.session.set({ [pendingKey(tabId)]: { ...p, offered } });
     return { mode: 'update', site, item: same, length: p.password.length };
+  }
+  // The same account saved for another host of this site, with this very password: nothing
+  // new to save. With another password it is another login, so Save, never Update.
+  for (const login of mine) {
+    if (await holds(login, p)) {
+      await drop(tabId);
+      return null;
+    }
   }
   const vaults = await ask({ type: 'vaults' });
   if (!vaults.ok || vaults.value.vaults.length === 0) return null;
@@ -77,8 +115,8 @@ async function save(tabId, vault) {
 
 async function update(tabId, vault, id) {
   const p = await pending(tabId);
-  if (!p) return { ok: false };
-  const answer = await ask({ type: 'update', vault, id, password: p.password });
+  if (!p || !p.offered || p.offered.vault !== vault || p.offered.id !== id) return { ok: false };
+  const answer = await ask({ type: 'update', vault, id, url: p.url, password: p.password });
   await drop(tabId);
   return answer;
 }
@@ -105,7 +143,11 @@ const HANDLERS = {
   logins: (m, s) => logins(s.url),
   fill: (m, s) => ask({ type: 'fill', vault: m.vault, id: m.id, url: s.url }),
   generate: (m) => ask({ type: 'generate', characters: !!m.characters }),
-  unlock: () => ask({ type: 'unlock' }),
+  // Unlock shows the app's unlock window; with the app closed nothing answers, so open it.
+  unlock: async () => {
+    const shown = await ask({ type: 'unlock' });
+    return shown.ok ? shown : ask({ type: 'openApp' });
+  },
   captured: async (m, s) => {
     if (!m.password || !s.tab) return { ok: false };
     const before = await pending(s.tab.id);
@@ -123,11 +165,13 @@ const HANDLERS = {
     await chrome.storage.session.set({ [pendingKey(s.tab.id)]: entry });
     return { ok: true };
   },
-  offer: (m, s) => (s.tab ? offer(s.tab.id) : null),
+  offer: (m, s) => (s.tab ? offer(s.tab.id, s.url) : null),
   save: (m, s) => save(s.tab.id, m.vault),
   update: (m, s) => update(s.tab.id, m.vault, m.id),
   dismiss: (m, s) => drop(s.tab.id).then(() => ({ ok: true })),
   never: (m, s) => neverHere(s.tab.id),
+  passkeyOffer: (m, s) => passkeys.offer(m, s),
+  passkeyRun: (m, s) => passkeys.run(m, s),
 };
 
 chrome.runtime.onMessage.addListener((message, sender, reply) => {

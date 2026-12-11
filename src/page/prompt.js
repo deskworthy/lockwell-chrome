@@ -71,6 +71,24 @@ function updateCard(offer, close, done) {
   return c;
 }
 
+/** Lockwell is locked or closed: the login waits, and Unlock (or Open) brings up the app. Coming back to
+ *  the tab asks again, and the real Save or Update card takes this one's place. */
+function lockedCard(offer, close) {
+  const c = card(LW.t('saveTitle'), close);
+  c.dataset.locked = 'yes';
+  c.append(
+    LW.el('div', { class: 'grid' }, ...pair(LW.t('site'), offer.site)),
+    LW.el('div', { class: 'note' }, LW.t(offer.closed ? 'notOpenTitle' : 'lockedShort')),
+    LW.el(
+      'div',
+      { class: 'buttons' },
+      button(LW.t('notNow'), '', close),
+      button(LW.t(offer.closed ? 'openApp' : 'unlockInApp'), 'go', () => void LW.ask({ type: 'unlock' })),
+    ),
+  );
+  return c;
+}
+
 function vaultName(offer, message) {
   const vault = (offer.vaults || []).find((v) => v.vault === message.vault);
   return vault ? vault.name : '';
@@ -78,8 +96,16 @@ function vaultName(offer, message) {
 
 /** Asks the service worker whether a sent login waits, and shows the prompt for it. */
 LW.offerSave = async () => {
-  if (window.top !== window || LW.prompt) return;
+  if (window.top !== window) return;
+  if (LW.prompt && !LW.prompt.dataset.locked) return;
+  // A password still typed in a visible field: the sign-in has not happened, or failed.
+  if (LW.passwords().some((p) => p.value)) return;
   const offer = await LW.ask({ type: 'offer' });
+  if (LW.prompt && LW.prompt.dataset.locked) {
+    if (offer && offer.mode === 'locked') return;
+    LW.prompt.remove();
+    LW.prompt = null;
+  }
   if (!offer || LW.prompt) return;
   // Not now, ✕ and Never for this site: the prompt goes, and the login is dropped.
   const close = (message) => {
@@ -100,6 +126,7 @@ LW.offerSave = async () => {
       LW.prompt = null;
     }, ok ? 2000 : 6000);
   };
-  LW.prompt = offer.mode === 'update' ? updateCard(offer, close, done) : saveCard(offer, close, done);
+  const cards = { update: updateCard, locked: lockedCard, save: saveCard };
+  LW.prompt = (cards[offer.mode] || saveCard)(offer, close, done);
   LW.root().appendChild(LW.prompt);
 };

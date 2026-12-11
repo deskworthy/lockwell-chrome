@@ -167,5 +167,63 @@
   },
   "wordsPassword": {
     "message": "単語を使う"
+  },
+  "passkeyOther": {
+    "message": "別のデバイスまたはChromeを使う"
+  },
+  "passkeySaveTitle": {
+    "message": "$SITE$のパスキーを保存",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "passkeySignTitle": {
+    "message": "$SITE$にサインイン",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "passkeyUnlockNote": {
+    "message": "Lockwellのロックを解除すると、$SITE$のパスキーを使えます。",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "passkeyAccount": {
+    "message": "アカウント"
+  },
+  "passkeyGoesOn": {
+    "message": "保存先"
+  },
+  "passkeySave": {
+    "message": "パスキーを保存"
+  },
+  "passkeyFailed": {
+    "message": "Lockwellで処理できませんでした。もう一度試すか、別のデバイスまたはChromeを使ってください。"
+  },
+  "qrAdd": {
+    "message": "このページのQRコードからワンタイムコードを$TITLE$に追加",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "qrAdded": {
+    "message": "コードを$TITLE$に追加しました",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "qrConfirm": {
+    "message": "このコードをサイトの確認欄に入力してください："
   }
 }

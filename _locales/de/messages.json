@@ -167,5 +167,63 @@
   },
   "wordsPassword": {
     "message": "Stattdessen Wörter verwenden"
+  },
+  "passkeyOther": {
+    "message": "Anderes Gerät oder Chrome verwenden"
+  },
+  "passkeySaveTitle": {
+    "message": "Passkey für $SITE$ speichern",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "passkeySignTitle": {
+    "message": "Bei $SITE$ anmelden",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "passkeyUnlockNote": {
+    "message": "Entsperre Lockwell, um deinen Passkey für $SITE$ zu verwenden.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "passkeyAccount": {
+    "message": "Konto"
+  },
+  "passkeyGoesOn": {
+    "message": "Speichern in"
+  },
+  "passkeySave": {
+    "message": "Passkey speichern"
+  },
+  "passkeyFailed": {
+    "message": "Lockwell konnte das nicht ausführen. Versuche es erneut oder nutze ein anderes Gerät oder Chrome."
+  },
+  "qrAdd": {
+    "message": "Einmalcode aus dem QR-Code dieser Seite zu $TITLE$ hinzufügen",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "qrAdded": {
+    "message": "Code zu $TITLE$ hinzugefügt",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "qrConfirm": {
+    "message": "Gib diesen Code im Bestätigungsfeld der Website ein:"
   }
 }

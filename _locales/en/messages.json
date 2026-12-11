@@ -167,5 +167,63 @@
   },
   "wordsPassword": {
     "message": "Use words instead"
+  },
+  "passkeyOther": {
+    "message": "Use another device or Chrome"
+  },
+  "passkeySaveTitle": {
+    "message": "Save a passkey for $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "passkeySignTitle": {
+    "message": "Sign in to $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "passkeyUnlockNote": {
+    "message": "Unlock to use your passkey for $SITE$.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "passkeyAccount": {
+    "message": "Account"
+  },
+  "passkeyGoesOn": {
+    "message": "Goes on"
+  },
+  "passkeySave": {
+    "message": "Save passkey"
+  },
+  "passkeyFailed": {
+    "message": "Lockwell could not do that. Try again, or use another device or Chrome."
+  },
+  "qrAdd": {
+    "message": "Add the one-time code from this page's QR to $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "qrAdded": {
+    "message": "Code added to $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "qrConfirm": {
+    "message": "Type this code in the site's confirm box:"
   }
 }

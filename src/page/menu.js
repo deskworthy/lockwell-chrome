@@ -93,7 +93,7 @@ async function pick(field, login) {
 }
 
 /** Opens the menu under a field, or nothing when Lockwell has nothing to offer there. */
-LW.openMenu = async (field, characters = false) => {
+LW.openMenu = async (field, characters = true) => {
   const found = await LW.ask({ type: 'logins' });
   if (!found || document.activeElement !== field) return;
   const wantsNew = field.type === 'password' && LW.wantsNew(field);

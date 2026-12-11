@@ -167,5 +167,63 @@
   },
   "wordsPassword": {
     "message": "Utiliser des mots à la place"
+  },
+  "passkeyOther": {
+    "message": "Utiliser un autre appareil ou Chrome"
+  },
+  "passkeySaveTitle": {
+    "message": "Enregistrer une clé d’accès pour $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "passkeySignTitle": {
+    "message": "Se connecter à $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "passkeyUnlockNote": {
+    "message": "Déverrouillez Lockwell pour utiliser votre clé d’accès sur $SITE$.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "passkeyAccount": {
+    "message": "Compte"
+  },
+  "passkeyGoesOn": {
+    "message": "Enregistrer dans"
+  },
+  "passkeySave": {
+    "message": "Enregistrer la clé d’accès"
+  },
+  "passkeyFailed": {
+    "message": "Lockwell n’a pas pu terminer l’opération. Réessayez ou utilisez un autre appareil ou Chrome."
+  },
+  "qrAdd": {
+    "message": "Ajouter à $TITLE$ le code à usage unique du code QR de cette page",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "qrAdded": {
+    "message": "Code ajouté à $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "qrConfirm": {
+    "message": "Saisissez ce code dans la zone de confirmation du site :"
   }
 }

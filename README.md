@@ -25,12 +25,20 @@ it and into which vault. If you changed the password of a login it already has, 
 update that login instead, and the earlier password stays in the item's history.
 
 On a sign-up or change-password form, the new-password field offers a generated password:
-five words, or 20 characters with digits and symbols if the site wants those. When you send
-the form, Lockwell asks to save the new login.
+20 characters with digits and symbols, or five words. When you send the form, Lockwell asks
+to save the new login.
+
+When a site offers to create a passkey, Lockwell saves it in your vault, on that site's login.
+Next time, click Lockwell's card and Chrome signs in with it. Passkeys are stored the way
+KeePassXC stores them. "Use another device or Chrome" hands the request back to Chrome.
+
+On a two-factor setup page that shows a QR code, open the toolbar button: it offers to add the
+one-time code to that site's login and shows the code to type into the site's confirm box. The
+picture of the page is read inside the extension and never sent anywhere.
 
 ## Requirements
 
-- A Mac with [Lockwell](https://deskworthy.app/apps/password-manager?ref=github) 1.1.0 or later.
+- A Mac with [Lockwell](https://deskworthy.app/apps/password-manager?ref=github) 1.4.0 or later.
 - Google Chrome 116 or later.
 - Windows is not supported yet. It will come with the Windows version of Lockwell.
 
@@ -104,8 +112,8 @@ Chrome extension  <-- native messaging -->  Lockwell (host mode)  <-- private so
 |---|---|
 | `nativeMessaging` | To talk to the Lockwell app on your Mac. |
 | `storage` | To keep the pairing token and your "Never for this site" list. |
-| `activeTab` | So the toolbar popup can fill the tab you are looking at. |
-| Content script on `https` pages and `localhost` | To show Lockwell's menu in login fields and the save prompt after you sign in. It reads login forms only. |
+| `activeTab` | So the toolbar popup can fill the tab you are looking at, and read a two-factor QR code on it when you open the popup. |
+| Content script on `https` pages and `localhost` | To show Lockwell's menu in login fields and the save prompt after you sign in. It reads login forms only. A second, small script in the page's own world (top frame only) answers the page's passkey requests through Lockwell and hands anything it cannot handle back to Chrome. |
 
 Because of the content script, Chrome warns that the extension can "read and change your
 data on websites". Password manager extensions carry this warning since they have to see a
@@ -119,7 +127,9 @@ login form to fill it.
 | `src/lockwell.js` | Sends messages to the Lockwell app and adds the pairing token. |
 | `src/background.js` | Answers the page script, and holds a sent login, in memory only, until you save or dismiss it. |
 | `src/popup.*` | The toolbar popup. |
-| `src/page/` | The page script: finding login fields, the fill menu and the save prompt. |
+| `src/popup-qr.js` | Reads a two-factor QR code on the tab with Chrome's built-in barcode reader and adds its code to that site's login. |
+| `src/passkeys.js` | Builds a passkey request's client data from the tab's real address and asks Lockwell to create or sign. |
+| `src/page/` | The page script: finding login fields, the fill menu, the save prompt and the passkey cards. `webauthn.js` runs in the page's world and stands in for `navigator.credentials`. |
 | `_locales/` | The extension's text. |
 
 There is no build step and there are no dependencies: what you load is what is in this

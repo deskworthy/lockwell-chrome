@@ -3,6 +3,7 @@
 // app, pair this browser, or unlock in the app.
 
 import { ask, pairBegin, pairFinish, status, text as t } from './lockwell.js';
+import { codeLinkOnPage, codeRows } from './popup-qr.js';
 
 const GET_LOCKWELL = 'https://deskworthy.app/apps/password-manager?ref=chrome-extension';
 
@@ -110,7 +111,7 @@ function loginRow(login) {
 function generatorRow() {
   const row = el('button', { class: 'row wide' }, el('span', { class: 'tile' }, '✦'), t('generate'));
   row.addEventListener('click', async () => {
-    const answer = await ask({ type: 'generate' });
+    const answer = await ask({ type: 'generate', characters: true });
     if (!answer.ok) return row.replaceWith(failed(answer, () => void start()));
     const password = answer.value.password;
     const copy = el('button', { class: 'small' }, t('copy'));
@@ -137,13 +138,17 @@ function generatorRow() {
 
 async function unlocked() {
   const list = el('div', {});
+  const qr = codeLinkOnPage();
   const listHere = async () => {
     const found = await ask({ type: 'logins', url: tab.url });
     if (!found.ok) return list.replaceChildren(failed(found, listHere));
     const here = found.value.logins;
+    const link = await qr;
+    const codes = link ? codeRows(el, here.filter((l) => l.here), link, tab.url) : [];
     return list.replaceChildren(
       el('div', { class: 'label' }, t('forThisSite')),
       ...(here.length ? here.map(loginRow) : [el('p', {}, t('noneHere'))]),
+      ...codes,
     );
   };
   const search = el('input', { type: 'search', placeholder: t('searchAll') });
