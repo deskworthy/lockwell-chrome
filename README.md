@@ -38,7 +38,7 @@ picture of the page is read inside the extension and never sent anywhere.
 
 ## Requirements
 
-- A Mac with [Lockwell](https://deskworthy.app/apps/password-manager?ref=github) 1.4.0 or later.
+- A Mac with [Lockwell](https://deskworthy.app/apps/password-manager?ref=github) 1.5.2 or later.
 - Google Chrome 116 or later.
 - Windows is not supported yet. It will come with the Windows version of Lockwell.
 
