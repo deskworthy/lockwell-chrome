@@ -225,5 +225,8 @@
   },
   "qrConfirm": {
     "message": "Type this code in the site's confirm box:"
+  },
+  "qrMicrosoft": {
+    "message": "This QR code only works in Microsoft Authenticator. On the page, choose \u201cI want to use a different authenticator app\u201d, then open Lockwell here again."
   }
 }

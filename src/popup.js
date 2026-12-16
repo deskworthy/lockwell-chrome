@@ -144,7 +144,7 @@ async function unlocked() {
     if (!found.ok) return list.replaceChildren(failed(found, listHere));
     const here = found.value.logins;
     const link = await qr;
-    const codes = link ? codeRows(el, here.filter((l) => l.here), link, tab.url) : [];
+    const codes = link ? codeRows(el, here, link, tab.url) : [];
     return list.replaceChildren(
       el('div', { class: 'label' }, t('forThisSite')),
       ...(here.length ? here.map(loginRow) : [el('p', {}, t('noneHere'))]),
@@ -159,7 +159,10 @@ async function unlocked() {
     if (search.value.trim() !== query) return null;
     if (!hits.ok) return list.replaceChildren(failed(hits, find));
     const logins = hits.value.logins;
-    return list.replaceChildren(...(logins.length ? logins.map(loginRow) : [el('p', {}, t('noMatch'))]));
+    // A QR on this page can go to any login found here, such as one saved under another address.
+    const link = await qr;
+    const codes = link && logins.length ? codeRows(el, logins, link, tab.url) : [];
+    return list.replaceChildren(...(logins.length ? logins.map(loginRow) : [el('p', {}, t('noMatch'))]), ...codes);
   };
   search.addEventListener('input', find);
   show(

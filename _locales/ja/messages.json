@@ -225,5 +225,8 @@
   },
   "qrConfirm": {
     "message": "このコードをサイトの確認欄に入力してください："
+  },
+  "qrMicrosoft": {
+    "message": "このQRコードはMicrosoft Authenticatorでのみ使えます。ページで「別の認証アプリを使用します」を選び、もう一度Lockwellを開いてください。"
   }
 }
