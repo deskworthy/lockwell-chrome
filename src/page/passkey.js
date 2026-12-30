@@ -59,9 +59,9 @@
       LW.el(
         'div',
         { class: 'buttons' },
-        press(offer.closed ? LW.t('openApp') : LW.t('unlockInApp'), 'go', () => {
-          void LW.ask({ type: 'unlock' });
-          LW.passkeyWait(id, kind, request);
+        press(offer.closed ? LW.t('openApp') : LW.t('unlockInApp'), 'go', async () => {
+          // The same request goes on, unless its card was closed meanwhile.
+          if ((await LW.unlock()) && open && open.id === id) await show(id, kind, request);
         }),
       ),
       way,
@@ -111,20 +111,6 @@
     if (offer.mode === 'save') return saveCard(id, request, offer);
     return signCard(id, request, offer);
   }
-
-  /** After Unlock: the same request continues once Lockwell is unlocked, for a minute. */
-  LW.passkeyWait = (id, kind, request) => {
-    let waited = 0;
-    const timer = setInterval(async () => {
-      waited += 1500;
-      if (!open || open.id !== id || waited > 60000) return clearInterval(timer);
-      const offer = await LW.ask({ type: 'passkeyOffer', kind, request });
-      if (offer && offer.mode !== 'locked') {
-        clearInterval(timer);
-        void show(id, kind, request);
-      }
-    }, 1500);
-  };
 
   window.addEventListener('message', (e) => {
     const m = e.data;

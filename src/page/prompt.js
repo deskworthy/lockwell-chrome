@@ -71,8 +71,8 @@ function updateCard(offer, close, done) {
   return c;
 }
 
-/** Lockwell is locked or closed: the login waits, and Unlock (or Open) brings up the app. Coming back to
- *  the tab asks again, and the real Save or Update card takes this one's place. */
+/** Lockwell is locked or closed: the login waits, and Unlock (or Open) asks Lockwell. Once it is
+ *  unlocked, or the person comes back to the tab, the real Save or Update card takes this one's place. */
 function lockedCard(offer, close) {
   const c = card(LW.t('saveTitle'), close);
   c.dataset.locked = 'yes';
@@ -83,7 +83,9 @@ function lockedCard(offer, close) {
       'div',
       { class: 'buttons' },
       button(LW.t('notNow'), '', close),
-      button(LW.t(offer.closed ? 'openApp' : 'unlockInApp'), 'go', () => void LW.ask({ type: 'unlock' })),
+      button(LW.t(offer.closed ? 'openApp' : 'unlockInApp'), 'go', async (e) => {
+        if (e.isTrusted && (await LW.unlock())) await LW.offerSave();
+      }),
     ),
   );
   return c;

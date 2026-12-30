@@ -19,6 +19,12 @@ LW.ask = (message) =>
     }
   });
 
+/** Unlocks Lockwell. True once it is unlocked, false when that did not happen in a minute. */
+LW.unlock = async () => {
+  const answer = await LW.ask({ type: 'unlock' });
+  return !!answer && answer.unlocked === true;
+};
+
 LW.STYLE = `
 :host { all: initial; }
 * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
@@ -39,6 +45,9 @@ LW.STYLE = `
 .sub { color: #6b7480; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mono { font-family: ui-monospace, Menlo, monospace; font-size: 12px; }
 .note { padding: 6px 10px 8px; color: #6b7480; font-size: 12px; }
+.list { max-height: 320px; overflow-y: auto; }
+.link.on { text-decoration: underline; }
+.say { position: fixed; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .link { border: 0; background: none; color: #2f5bea; cursor: pointer; font-size: 12px; padding: 6px 10px 10px; }
 .grid { display: grid; grid-template-columns: 72px 1fr; gap: 6px 10px; padding: 10px; align-items: center; }
 .grid .k { color: #6b7480; font-size: 12px; }
@@ -72,6 +81,18 @@ LW.root = () => {
   style.textContent = LW.STYLE;
   LW.shadow.appendChild(style);
   return LW.shadow;
+};
+
+/** Has a screen reader say something, without moving the focus. */
+LW.say = (words) => {
+  if (!LW.saying) {
+    LW.saying = LW.el('div', { class: 'say', role: 'status' });
+    LW.root().appendChild(LW.saying);
+  }
+  // A region is read when it changes, not when it appears.
+  setTimeout(() => {
+    LW.saying.textContent = words;
+  }, 50);
 };
 
 /** `el('div', { class: 'row' }, child, 'text')`; text is always set as text, never as HTML. */

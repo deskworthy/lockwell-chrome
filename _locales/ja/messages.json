@@ -140,7 +140,7 @@
     "message": "もう一度試す"
   },
   "turnOnSetting": {
-    "message": "Lockwellで「設定」、「セキュリティ」の「Chromeでパスワードを入力」をオンにしてから、もう一度ここをクリックしてください。"
+    "message": "Lockwellで「設定」、「一般」の「Chromeでパスワードを入力」をオンにしてから、もう一度ここをクリックしてください。"
   },
   "unlockInApp": {
     "message": "Lockwellでロック解除"
@@ -228,5 +228,39 @@
   },
   "qrMicrosoft": {
     "message": "このQRコードはMicrosoft Authenticatorでのみ使えます。ページで「別の認証アプリを使用します」を選び、もう一度Lockwellを開いてください。"
+  },
+  "fillCommand": {
+    "message": "このページのログイン情報を入力"
+  },
+  "shortcutIs": {
+    "message": "$KEYS$で入力",
+    "placeholders": {
+      "keys": {
+        "content": "$1"
+      }
+    }
+  },
+  "shortcutNone": {
+    "message": "入力用のキーボードショートカットはありません。"
+  },
+  "shortcutChange": {
+    "message": "変更"
+  },
+  "shortcutSet": {
+    "message": "設定する"
+  },
+  "fillCode": {
+    "message": "ワンタイムコードを入力"
+  },
+  "noCode": {
+    "message": "このサイトには、ワンタイムコードのあるログイン情報がありません。"
+  },
+  "menuKeys": {
+    "message": "Lockwellの選択肢：$COUNT$件。下矢印キーを押して選択します。",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

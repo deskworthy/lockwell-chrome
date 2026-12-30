@@ -3,29 +3,13 @@
 // for logins of its own site. A login caught from a sent form waits here, in session memory
 // only, until the next page in the same tab offers to save it.
 
-import { ask, status } from './lockwell.js';
+import { ask, hostOf, siteOf, status, unlock } from './lockwell.js';
 import * as passkeys from './passkeys.js';
+import { carry, code, filled, forget, recent, waiting } from './recent.js';
 
 const WAIT_MS = 5 * 60 * 1000;
 
 const pendingKey = (tabId) => `pending:${tabId}`;
-
-function hostOf(url) {
-  try {
-    return new URL(url).hostname.replace(/^www\./, '');
-  } catch {
-    return '';
-  }
-}
-
-/** The registrable part of a host, the same rule as the app's (site.rs): "example.co.uk" for
- *  "app.example.co.uk". */
-function siteOf(url) {
-  const labels = hostOf(url).split('.');
-  const n = labels.length;
-  const twoPart = n >= 3 && labels[n - 2].length <= 3 && labels[n - 1].length === 2;
-  return labels.slice(twoPart ? -3 : -2).join('.');
-}
 
 // A login sent this recently is offered on any site, for a sign-in that ends on another
 // site; an older one only on its own site, so it never turns up somewhere unrelated.
@@ -131,28 +115,68 @@ async function neverHere(tabId) {
   return { ok: true };
 }
 
-async function logins(url) {
+/** The site's logins, the one just filled in this tab first. */
+async function logins(url, tab) {
   const state = await status();
   if (state !== 'unlocked') return { state, logins: [] };
   const answer = await ask({ type: 'logins', url });
   if (!answer.ok) return { state: answer.problem || 'notOpen', logins: [] };
-  return { state, logins: answer.value.logins, fillable: answer.value.fillable };
+  const last = tab ? await recent(tab.id) : null;
+  const all = answer.value.logins.map((l) => ({ ...l, recent: !!last && l.id === last.id && l.vault === last.vault }));
+  all.sort((a, b) => Number(b.recent) - Number(a.recent));
+  return { state, logins: all, fillable: answer.value.fillable };
+}
+
+/** Opens the toolbar popup. Chrome before 127 cannot, and says no while it is open already. */
+async function openPopup() {
+  try {
+    await chrome.action.openPopup();
+  } catch {
+    // The toolbar button still opens it.
+  }
+}
+
+/** The keyboard shortcut: fills the page's login form, unlocking first when that is needed. */
+async function fillPage(tabId) {
+  const state = await status();
+  if (state === 'noHost' || state === 'notPaired') return openPopup();
+  if (state !== 'unlocked' && !(await unlock())) return undefined;
+  const tell = (frame) => chrome.tabs.sendMessage(tabId, { type: 'fillHere' }, frame).catch(() => null);
+  const top = await tell({ frameId: 0 });
+  // The focus is in a frame of the page: that frame fills with its own site's logins.
+  if (top && top.frame) return tell();
+  // No login form here, or a page of Chrome's own: the popup lists and searches.
+  return top && top.form ? undefined : openPopup();
 }
 
 const HANDLERS = {
-  logins: (m, s) => logins(s.url),
-  fill: (m, s) => ask({ type: 'fill', vault: m.vault, id: m.id, url: s.url }),
+  logins: (m, s) => logins(s.url, s.tab),
+  // On a page that asks for the username only, the password stays here.
+  fill: async (m, s) => {
+    const answer = await ask({ type: 'fill', vault: m.vault, id: m.id, url: s.url });
+    return m.usernameOnly && answer.ok ? { ok: true, value: { username: answer.value.username } } : answer;
+  },
+  filled,
+  waiting,
+  carry,
+  code,
+  forget: (m, s) => forget(s.tab.id),
   generate: (m) => ask({ type: 'generate', characters: !!m.characters }),
-  // Unlock shows the app's unlock window; with the app closed nothing answers, so open it.
-  unlock: async () => {
-    const shown = await ask({ type: 'unlock' });
-    return shown.ok ? shown : ask({ type: 'openApp' });
+  // Answers once Lockwell is unlocked, or not after a minute. The popup closes when Touch ID or
+  // Lockwell's box takes the focus, so it is opened again with the logins in it.
+  unlock: async (m, s) => {
+    const unlocked = await unlock();
+    if (unlocked && !s.tab) await openPopup();
+    return { ok: true, unlocked };
   },
   captured: async (m, s) => {
     if (!m.password || !s.tab) return { ok: false };
     const before = await pending(s.tab.id);
     // A sent form whose username field was left out keeps the one noted earlier.
-    const username = m.username || (before && before.password === m.password ? before.username : '');
+    // In a sign-in of two steps it is the one Lockwell filled in the first.
+    const last = await recent(s.tab.id);
+    const first = last && siteOf(last.url) === siteOf(s.url) ? last.username : '';
+    const username = m.username || (before && before.password === m.password ? before.username : '') || first;
     const entry = { url: s.url, username, password: m.password, at: Date.now() };
     await chrome.storage.session.set({ [pendingKey(s.tab.id)]: entry });
     return { ok: true };
@@ -181,6 +205,11 @@ chrome.runtime.onMessage.addListener((message, sender, reply) => {
   return true;
 });
 
+chrome.commands.onCommand.addListener((command, tab) => {
+  if (command === 'fill-login' && tab && tab.id) void fillPage(tab.id);
+});
+
 chrome.tabs.onRemoved.addListener((tabId) => {
   void drop(tabId);
+  void forget(tabId);
 });

@@ -140,7 +140,7 @@
     "message": "Erneut versuchen"
   },
   "turnOnSetting": {
-    "message": "Aktiviere in Lockwell unter Einstellungen, Sicherheit die Option „Passwörter in Chrome ausfüllen“ und klicke dann erneut hier."
+    "message": "Aktiviere in Lockwell unter Einstellungen, Allgemein die Option „Passwörter in Chrome ausfüllen“ und klicke dann erneut hier."
   },
   "unlockInApp": {
     "message": "In Lockwell entsperren"
@@ -228,5 +228,39 @@
   },
   "qrMicrosoft": {
     "message": "Dieser QR-Code funktioniert nur in Microsoft Authenticator. Wähle auf der Seite „Ich möchte eine andere Authentifikator-App verwenden“ und öffne dann Lockwell hier erneut."
+  },
+  "fillCommand": {
+    "message": "Login für diese Seite ausfüllen"
+  },
+  "shortcutIs": {
+    "message": "Ausfüllen mit $KEYS$",
+    "placeholders": {
+      "keys": {
+        "content": "$1"
+      }
+    }
+  },
+  "shortcutNone": {
+    "message": "Kein Tastaturkurzbefehl zum Ausfüllen."
+  },
+  "shortcutChange": {
+    "message": "Ändern"
+  },
+  "shortcutSet": {
+    "message": "Festlegen"
+  },
+  "fillCode": {
+    "message": "Einmalcode ausfüllen"
+  },
+  "noCode": {
+    "message": "Kein Login für diese Website hat einen Einmalcode."
+  },
+  "menuKeys": {
+    "message": "Lockwell-Optionen: $COUNT$. Zum Auswählen die Pfeiltaste nach unten drücken.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -4,6 +4,7 @@
 /* global LW */
 
 function openFor(target) {
+  if (LW.filling) return;
   if (LW.isLoginField(target) && (!LW.menu || LW.menu.field !== target)) void LW.openMenu(target);
 }
 
@@ -41,12 +42,23 @@ document.addEventListener('visibilitychange', () => {
 });
 
 // The popup's Fill: the service worker checked the site; this fills the focused form, or the
-// page's first login form.
-chrome.runtime.onMessage.addListener((message, sender) => {
-  if (sender.id !== chrome.runtime.id || !message || message.type !== 'fillNow') return;
+// page's first login form. The keyboard shortcut (`fillHere`) looks for the same field, and says
+// whether there is a form here or the focus is in a frame, which then looks for itself.
+chrome.runtime.onMessage.addListener((message, sender, reply) => {
+  if (sender.id !== chrome.runtime.id || !message) return;
   const focused = document.activeElement;
-  const field = LW.isLoginField(focused) ? focused : LW.passwords()[0];
-  if (field) LW.fill(field, message.username, message.password);
+  const field = LW.isLoginField(focused)
+    ? focused
+    : LW.passwords()[0] || [...document.querySelectorAll('input')].find(LW.isLoginField);
+  if (message.type === 'fillNow' && field) {
+    void (LW.isCodeField(field) ? LW.pick(field, message) : LW.fillLogin(field, message, message));
+  }
+  if (message.type !== 'fillHere' || document.hidden) return;
+  const top = window.top === window;
+  const frame = top && !!focused && focused.localName === 'iframe';
+  if (top) reply({ frame, form: !!field });
+  if (!frame && field && (top || field === focused)) void LW.fillOrList(field);
 });
 
 void LW.offerSave();
+void LW.carryOn();

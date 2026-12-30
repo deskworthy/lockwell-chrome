@@ -140,7 +140,7 @@
     "message": "Try again"
   },
   "turnOnSetting": {
-    "message": "In Lockwell, turn on Settings, Security, Fill passwords in Chrome, then click here again."
+    "message": "In Lockwell, turn on Settings, General, Fill passwords in Chrome, then click here again."
   },
   "unlockInApp": {
     "message": "Unlock in Lockwell"
@@ -228,5 +228,39 @@
   },
   "qrMicrosoft": {
     "message": "This QR code only works in Microsoft Authenticator. On the page, choose \u201cI want to use a different authenticator app\u201d, then open Lockwell here again."
+  },
+  "fillCommand": {
+    "message": "Fill the login for this page"
+  },
+  "shortcutIs": {
+    "message": "Fill with $KEYS$",
+    "placeholders": {
+      "keys": {
+        "content": "$1"
+      }
+    }
+  },
+  "shortcutNone": {
+    "message": "No keyboard shortcut to fill."
+  },
+  "shortcutChange": {
+    "message": "Change"
+  },
+  "shortcutSet": {
+    "message": "Set one"
+  },
+  "fillCode": {
+    "message": "Fill the one-time code"
+  },
+  "noCode": {
+    "message": "No login for this site has a one-time code."
+  },
+  "menuKeys": {
+    "message": "Lockwell choices: $COUNT$. Press Down Arrow to choose.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

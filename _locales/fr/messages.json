@@ -140,7 +140,7 @@
     "message": "Réessayer"
   },
   "turnOnSetting": {
-    "message": "Dans Lockwell, activez Réglages, Sécurité, Remplir les mots de passe dans Chrome, puis cliquez de nouveau ici."
+    "message": "Dans Lockwell, ouvrez Réglages, Général et activez « Remplir les mots de passe dans Chrome », puis cliquez de nouveau ici."
   },
   "unlockInApp": {
     "message": "Déverrouiller dans Lockwell"
@@ -228,5 +228,39 @@
   },
   "qrMicrosoft": {
     "message": "Ce code QR ne fonctionne que dans Microsoft Authenticator. Sur la page, choisissez « Je souhaite utiliser une autre application d’authentification », puis rouvrez Lockwell ici."
+  },
+  "fillCommand": {
+    "message": "Remplir l’identifiant pour cette page"
+  },
+  "shortcutIs": {
+    "message": "Remplir avec $KEYS$",
+    "placeholders": {
+      "keys": {
+        "content": "$1"
+      }
+    }
+  },
+  "shortcutNone": {
+    "message": "Aucun raccourci clavier pour remplir."
+  },
+  "shortcutChange": {
+    "message": "Modifier"
+  },
+  "shortcutSet": {
+    "message": "En définir un"
+  },
+  "fillCode": {
+    "message": "Remplir le code à usage unique"
+  },
+  "noCode": {
+    "message": "Aucun identifiant pour ce site n’a de code à usage unique."
+  },
+  "menuKeys": {
+    "message": "Choix Lockwell : $COUNT$. Appuyez sur la flèche vers le bas pour choisir.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

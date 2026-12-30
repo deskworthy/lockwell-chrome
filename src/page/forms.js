@@ -2,16 +2,26 @@
 // field wants a new password, filling them the way typing would, and reading what was sent.
 /* global LW */
 
+/** Whether a person can see a field. Pages keep decoys: see-through, tiny or left of the page. */
 LW.visible = (input) => {
   const box = input.getBoundingClientRect();
-  return box.width > 0 && box.height > 0 && getComputedStyle(input).visibility !== 'hidden';
+  return (
+    box.width > 2 &&
+    box.height > 2 &&
+    box.right + scrollX > 0 &&
+    box.bottom + scrollY > 0 &&
+    input.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }) &&
+    !input.closest('[aria-hidden="true"]')
+  );
 };
 
 const USERNAME_TYPES = new Set(['text', 'email', 'tel', '']);
 
-/** Password fields that can be seen, in page order. */
+/** Password fields that can be seen, in page order; one that takes a one-time code is not one. */
 LW.passwords = (scope) =>
-  [...(scope || document).querySelectorAll('input[type="password"]')].filter(LW.visible);
+  [...(scope || document).querySelectorAll('input[type="password"]')].filter(
+    (input) => LW.visible(input) && !LW.isCodeField(input),
+  );
 
 /** The username field that belongs to a password field: the closest visible text field before it. */
 LW.usernameFor = (password) => {
@@ -37,7 +47,7 @@ LW.wantsNew = (password) => {
 /** Whether a field is one Lockwell offers its menu in. */
 LW.isLoginField = (input) => {
   if (!(input instanceof HTMLInputElement) || !LW.visible(input)) return false;
-  if (input.type === 'password') return true;
+  if (input.type === 'password' || LW.isCodeField(input) || LW.isUsernameStep(input)) return true;
   if (!USERNAME_TYPES.has(input.type)) return false;
   const password = LW.passwords(input.form || document)[0];
   return !!password && LW.usernameFor(password) === input;
@@ -53,19 +63,32 @@ LW.set = (input, value) => {
   input.dispatchEvent(new Event('change', { bubbles: true }));
 };
 
-/** Fills the login form around a field: its username and its password. */
+/** Fills the login form around a field: its username and its password. `filling` keeps the menu
+ *  from opening again while the focus moves through the fields. Says what it filled: 'password',
+ *  'username' on a page that asks for that alone, or null. */
 LW.fill = (field, username, password) => {
   const pass = field && field.type === 'password' ? field : LW.passwords(field && field.form)[0];
-  if (!pass) return;
+  if (!pass) {
+    if (!username || !LW.isUsernameStep(field)) return null;
+    LW.filling = true;
+    LW.set(field, username);
+    LW.filling = false;
+    return 'username';
+  }
+  LW.filling = true;
   if (username) LW.set(LW.usernameFor(pass), username);
   LW.set(pass, password);
+  LW.filling = false;
+  return 'password';
 };
 
 /** Fills every new-password field of the form, so "confirm password" matches too. */
 LW.fillNew = (field, password) => {
+  LW.filling = true;
   for (const p of LW.passwords(field.form || document)) {
     if (LW.wantsNew(p) || p === field) LW.set(p, password);
   }
+  LW.filling = false;
 };
 
 /** The username and the newest password of a form being sent. */

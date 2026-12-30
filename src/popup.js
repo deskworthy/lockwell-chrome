@@ -56,9 +56,9 @@ function notOpen() {
     t('notOpenBody'),
     t('openApp'),
     async () => {
-      const answer = await ask({ type: 'openApp' });
-      if (answer.ok) setTimeout(start, 1500);
-      else noHost();
+      // Unlocking opens the app first, and goes on when it is there.
+      await chrome.runtime.sendMessage({ type: 'unlock' });
+      await start();
     },
     getLink(),
   );
@@ -85,7 +85,7 @@ async function fill(login, row) {
     return;
   }
   await chrome.tabs
-    .sendMessage(tab.id, { type: 'fillNow', ...answer.value }, { frameId: 0 })
+    .sendMessage(tab.id, { type: 'fillNow', vault: login.vault, id: login.id, code: login.code === true, ...answer.value }, { frameId: 0 })
     .catch(() => {});
   window.close();
 }
@@ -136,6 +136,19 @@ function generatorRow() {
   return row;
 }
 
+/** The keyboard shortcut Chrome has for filling, and the way to change it. */
+async function shortcutRow() {
+  const all = await chrome.commands.getAll();
+  const keys = all.find((c) => c.name === 'fill-login')?.shortcut;
+  const change = () => void chrome.tabs.create({ url: 'chrome://extensions/shortcuts' });
+  return el(
+    'footer',
+    {},
+    keys ? t('shortcutIs', keys) : t('shortcutNone'),
+    el('button', { class: 'small', onclick: change }, keys ? t('shortcutChange') : t('shortcutSet')),
+  );
+}
+
 async function unlocked() {
   const list = el('div', {});
   const qr = codeLinkOnPage();
@@ -169,11 +182,12 @@ async function unlocked() {
     search,
     list,
     generatorRow(),
+    await shortcutRow(),
     el(
       'footer',
       {},
       t('unlockedNote'),
-      el('button', { class: 'small', onclick: () => void ask({ type: 'unlock' }) }, t('openApp')),
+      el('button', { class: 'small', onclick: () => void ask({ type: 'openApp' }) }, t('openApp')),
     ),
   );
   await listHere();
@@ -193,8 +207,8 @@ async function start() {
   if (state === 'notPaired') return step(t('pairTitle'), t('pairIntro'), t('pairButton'), pair);
   if (state === 'locked') {
     return step(t('lockedTitle'), t('lockedBody'), t('unlockInApp'), async () => {
-      await ask({ type: 'unlock' });
-      window.close();
+      const answer = await chrome.runtime.sendMessage({ type: 'unlock' });
+      if (answer && answer.unlocked) await start();
     });
   }
   return unlocked();
